@@ -8,7 +8,7 @@
 - [x] H1: "Brautkleider Hamburg. Für deine Kurven. Dein Moment."
 - [x] Structured Data: LocalBusiness + Organization + Breadcrumb + FAQ
 
-### Subseiten (brautkleider, accessoires, termine, kontakt, über-uns, faq, curvy-brides)
+### Subseiten (brautkleider, accessoires, termine, kontakt, über-uns, faq, echte-braeute)
 - [x] Alle Titles mit "Hamburg" + Spezifisches Keyword
 - [x] Meta Descriptions (50-160 Zeichen)
 - [x] Keywords Meta Tag

@@ -36,8 +36,73 @@
     title.textContent = category.title;
     content.appendChild(title);
 
+    var cta = document.createElement("span");
+    cta.className = "category-tile-cta";
+    cta.textContent = "Alle Kleider ansehen →";
+    content.appendChild(cta);
+
     tile.appendChild(content);
     return tile;
+  }
+
+  function injectNavStyles() {
+    var style = document.createElement("style");
+    style.textContent =
+      ".category-tile-cta{display:inline-block;margin-top:.75rem;padding:.45rem 1.1rem;border:1px solid rgba(255,255,255,.85);border-radius:999px;font-size:.85rem;letter-spacing:.04em;text-transform:none;background:rgba(255,255,255,.14)}" +
+      ".category-tile:hover .category-tile-cta,.category-tile:focus .category-tile-cta{background:#fff;color:#6b5a45}" +
+      ".overview-hint{font-weight:500;color:#8b7355}" +
+      ".category-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.5rem}" +
+      ".category-nav--bottom{justify-content:center;margin:2rem 0 0;flex-direction:column;text-align:center}" +
+      ".category-nav-label{width:100%;margin:0 0 .25rem;font-size:1.1rem}" +
+      ".category-nav a{display:inline-block;padding:.5rem 1.1rem;border:1px solid #c4b4a0;border-radius:999px;color:#8b7355;font-size:.9rem;text-decoration:none;background:#fff;transition:background .2s}" +
+      ".category-nav a:hover{background:#f5f0eb}" +
+      ".category-nav a.is-current{background:#8b7355;border-color:#8b7355;color:#fff}" +
+      ".category-nav a.category-nav-back{border-color:transparent;padding-left:0}" +
+      ".category-nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}";
+    document.head.appendChild(style);
+  }
+
+  function buildCategoryNav(data, slug, bottom) {
+    var nav = document.createElement("nav");
+    nav.className = "category-nav" + (bottom ? " category-nav--bottom" : "");
+    nav.setAttribute("aria-label", "Brautkleider nach Stil");
+
+    var links = nav;
+    if (bottom) {
+      var label = document.createElement("p");
+      label.className = "category-nav-label";
+      label.textContent = "Weitere Stile entdecken";
+      nav.appendChild(label);
+      links = document.createElement("div");
+      links.className = "category-nav-links";
+      nav.appendChild(links);
+    } else {
+      var back = document.createElement("a");
+      back.className = "category-nav-back";
+      back.href = "/brautkleider/";
+      back.textContent = "← Alle Brautkleider";
+      nav.appendChild(back);
+    }
+
+    data.categories.forEach(function (category) {
+      var link = document.createElement("a");
+      link.href = "/brautkleider/" + category.slug + "/";
+      link.textContent = category.title;
+      if (category.slug === slug) {
+        link.className = "is-current";
+        link.setAttribute("aria-current", "page");
+      }
+      links.appendChild(link);
+    });
+
+    if (bottom) {
+      var all = document.createElement("a");
+      all.href = "/brautkleider/";
+      all.className = "category-nav-back";
+      all.textContent = "← Zurück zur Übersicht";
+      nav.appendChild(all);
+    }
+    return nav;
   }
 
   function buildGalleryItem(dress, categoryTitle, galleryName) {
@@ -189,6 +254,11 @@
       data.categories.slice(0, 2),
       data.categories.slice(2, 4)
     ];
+
+    var hint = document.createElement("p");
+    hint.className = "overview-hint";
+    hint.textContent = "Wähle einen Stil und sieh dir dort alle Kleider dieser Kategorie an.";
+    introBlock.appendChild(hint);
 
     stage.appendChild(introBlock);
 
@@ -368,6 +438,7 @@
     var sixDresses = dressesForPage.slice(6, 12);
 
     stage.innerHTML = "";
+    stage.appendChild(buildCategoryNav(data, slug, false));
 
     var stageIntro = buildSectionCopy(
       category,
@@ -418,6 +489,7 @@
     });
     storyRow.appendChild(storyGrid);
     stage.appendChild(storyRow);
+    stage.appendChild(buildCategoryNav(data, slug, true));
 
     revealNodes(stage.querySelectorAll(".reveal"));
   }
@@ -428,6 +500,7 @@
   var categorySlug = body.getAttribute("data-category");
 
   if (!dataUrl) return;
+  injectNavStyles();
 
   fetch(dataUrl)
     .then(function (response) {
