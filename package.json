@@ -2,6 +2,7 @@
   "name": "vollkommenbraut-de",
   "private": true,
   "scripts": {
+    "test:cookie-consent": "node tests/cookie-consent.test.js",
     "tailwind:build": "tailwindcss -c tailwind.config.js -i ./site/templates/styles/tailwind.input.css -o ./site/templates/styles/tailwind.css --minify",
     "tailwind:watch": "tailwindcss -c tailwind.config.js -i ./site/templates/styles/tailwind.input.css -o ./site/templates/styles/tailwind.css --watch",
     "generate-images": "node scripts/generate-images.js"
